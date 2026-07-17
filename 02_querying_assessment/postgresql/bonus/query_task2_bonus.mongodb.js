@@ -17,4 +17,11 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table staff in MongoDB.)
+// 2. Identify condition.(need all firstname and lastname of staff who role is Cook.)
+
+// 3. Connected to data table.
+use("chrome-burger-db");
+
+// 4. Command data output.
+db.staff.find({role: "Cook"})

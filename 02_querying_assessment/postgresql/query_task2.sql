@@ -17,4 +17,9 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table staff in PostgreSQL.)
+-- 2. Identify condition.(need all firstname and lastname of staff who role is Cook.)
+-- 3. Command data output.
+SELECT first_name,last_name 
+FROM staff
+WHERE role = 'Cook'

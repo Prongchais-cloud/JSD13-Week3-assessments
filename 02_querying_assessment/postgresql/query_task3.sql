@@ -19,4 +19,12 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table staff in PostgreSQL.)
+-- 2. Identify condition.(need all fullname of staff, show their fullname and total order count by descending.)
+-- 3. Command data output.
+SELECT first_name,last_name,COUNT(total_price) as total_order
+FROM staff
+INNER JOIN orders
+ON staff.staff_id = orders.staff_id
+GROUP BY first_name, last_name
+ORDER BY total_order DESC

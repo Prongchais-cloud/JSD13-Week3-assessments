@@ -19,4 +19,18 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table orders in MongoDB.)
+// 2. Identify condition.(need all fullname of staff, show their fullname and total order count by descending.)
+
+// 3. Connected to data table.
+use("chrome-burger-db");
+
+// 4. Command data output.
+db.orders.aggregate([
+    {$group: {
+      _id: "$staff.first_name",
+      total_orders: {
+        $sum: 1
+      }
+    }}
+]);

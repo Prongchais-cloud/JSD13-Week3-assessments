@@ -17,4 +17,9 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table MenuItems in PostgreSQL.)
+-- 2. Identify condition.(need all name and price in side category.)
+-- 3. Command data output.
+SELECT name,price
+FROM Menuitems
+WHERE category = 'Side'

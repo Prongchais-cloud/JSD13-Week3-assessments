@@ -19,4 +19,20 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table ingredients in MongoDB.)
+// 2. Identify condition.(need all ingredients that supply from Freshest Farm Produce.)
+
+// 3. Connected to data table.
+use("chrome-burger-db");
+// 4. Command data output.
+db.ingredients.aggregate([
+    {$lookup: {
+      from: "suppliers",
+      localField: "supplier_id",
+      foreignField: "_id",
+      as: "supplier_details"
+    }},
+    {$match: {
+      "supplier_details.name":"Freshest Farm Produce"
+    }}
+]);

@@ -34,5 +34,8 @@ db.ingredients.aggregate([
     }},
     {$match: {
       "supplier_details.name":"Freshest Farm Produce"
-    }}
+    }},
+    {$unwind: 
+      "$supplier_details"
+    }
 ]);

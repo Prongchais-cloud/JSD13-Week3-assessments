@@ -18,4 +18,9 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table orders in MongoDB.)
+// 2. Identify condition.(needed all order(order_date) and price(total_price) data that Jane Doe placed.)
+// 3. Connected to data table.
+use("chrome-burger-db");
+// 4. Command data output.
+db.orders.find({"staff.first_name": "Jane","staff.last_name":"Doe"},{order_date:1,total_price:1});

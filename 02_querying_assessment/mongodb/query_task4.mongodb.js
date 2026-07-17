@@ -18,4 +18,14 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table orders in MongoDB.)
+// 2. Identify condition.(all orders price and aggregate to make a total_revenue.)
+// 3. Connected to data table.
+use("chrome-burger-db");
+// 4. Command data output.
+db.orders.aggregate([
+    {$group: {
+        _id:null,
+        total_revenue: { $sum: "$total_price" }
+    }}
+]);

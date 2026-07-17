@@ -17,4 +17,9 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table MenuItems in PostgreSQL.)
+-- 2. Identify condition.(price under $10.00 and want all items that qualify.)
+-- 3. Command data output.
+select * 
+From MenuItems
+WHERE price < 10.00 

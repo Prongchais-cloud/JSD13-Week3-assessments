@@ -17,4 +17,9 @@
 // Write in English or Thai. Do not skip this step.
 //
 // Your thinking:
-//
+// 1. Identify where is data.(From table ingredients in MongoDB.)
+// 2. Identify condition.(stock_level >= 100.00 .)
+// 3. Connected to data table.
+use("chrome-burger-db");
+// 4. Command data output.
+db.ingredients.find({stock_level: {$lt:100.00}})

@@ -17,4 +17,9 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table ingredients in PostgreSQL.)
+-- 2. Identify condition.(stock_level >= 100.00 .)
+-- 3. Command data output.
+SELECT * 
+FROM ingredients
+WHERE stock_level >= 100.00

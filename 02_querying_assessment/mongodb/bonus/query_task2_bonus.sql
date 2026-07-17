@@ -18,4 +18,11 @@
 -- Write in English or Thai. Do not skip this step.
 --
 -- Your thinking:
---
+-- 1. Identify where is data.(From table orders in PostgreSQL.)
+-- 2. Identify condition.(needed all order(order_date) and price(total_price) data that Jane Doe placed.)
+-- 3. Command data output.
+SELECT order_date,total_price
+FROM orders
+INNER JOIN staff
+ON orders.staff_id = staff.staff_id
+WHERE staff.first_name = 'Jane' and staff.last_name = 'Doe'
